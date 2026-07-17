@@ -67,4 +67,56 @@ public class StaffRepository{
         }
     }
 
+    //Adds a new staff member.Returns false if the ID already exists
+    public boolean addStaff(Staff staff){
+        List<Staff> all=getAllStaff();
+
+        for(Staff s: all){
+            if(s.getId().equalsIgnoreCase(staff.getId())){
+                return false;
+            }
+        }
+        all.add(staff);
+        saveAll(all);
+        return true;
+    }
+
+    //Searches for a staff member by ID.Returns null if not found.
+    public Staff findById(String id){
+        List <Staff> all=getAllStaff();
+        for(Staff s: all){
+            if(s.getId().equalsIgnoreCase(id)){
+                return s;
+            }
+        }
+        return null;
+    }
+    //Updates an existing staff member's data.Returns false if not found.
+    public boolean updateStaff(Staff updatedStaff){
+        List<Staff> all=getAllStaff();
+        boolean found=false;
+
+        for(int i=0;i<all.size();i++){
+            if(all.get(i).getId().equalsIgnoreCase(updatedStaff.getId())){
+                all.set(i,updatedStaff);
+                found=true;
+                break;
+            }
+        }
+        if(found){
+            saveAll(all);
+        }
+        return found;
+    }
+
+    //Removes a staff member by ID.Returns true if removed successfully.
+    public boolean removeStaff(String id){
+        List<Staff> all=getAllStaff();
+        boolean removed=all.removeIf(s->s.getId().equalsIgnoreCase(id));
+        if(removed){
+            saveAll(all);
+        }
+        return removed;
+    }
+
 }
