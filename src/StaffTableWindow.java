@@ -110,7 +110,6 @@ public class StaffTableWindow extends JFrame{
         });
 
         }
-    }
 
 //Searches for a staff member by ID and shows only that result in the table
 private void searchById(){
@@ -130,6 +129,30 @@ private void searchById(){
         JOptionPane.showMessageDialog(this,
         "No employee found with ID: "+id,
         "Not found",JOptionPane.WARNING_MESSAGE);
-        
+
     }
+}
+
+//Opens the form window in Update mode for the row currently selected in the table
+private void openUpdateForSelectedRow(){
+    int selectedRow=table.getSelectedRow();
+
+    if(selectedRow==-1){
+        JOptionPane.showMessageDialog(this,
+        "Select a row from the table update.",
+        "No Selection",JOptionPane.WARNING_MESSAGE);
+        return;
+    }
+
+    String id=tableModel.getValueAt(selectedRow,0).toString();
+    Staff staff=repository.findById(id);
+
+    if(staff==null){
+        JOptionPane.showMessageDialog(this,"Employee not found.",
+        "Error",JOptionPane.ERROR_MESSAGE);
+        return;
+    }
+    StaffFormWindow formWindow=new StaffFormWindow(staff);
+    formWindow.setVisible(true);
+  }  
 }
