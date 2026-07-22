@@ -1,0 +1,85 @@
+import javax.swing.*;
+import javax.swing.table.DefaultTableModel;
+import java.awt.*;
+import java.util.List;
+
+public class StaffTableWindow extends JFrame{
+    private JTable table;
+    private DefaultTableModel tableModel;
+    private final StaffRepository repository=new StaffRepository();
+    private final String[] columnNames={
+        "ID","First Name","Last Name","Birth Date",
+        "Email","Address","Phone Number","Salary","Education Level"};
+
+        //Builds the table window with search,update and back functionality
+        public StaffTableWindow(){
+            setTitle("View Employees");
+            setSize(1000,550);
+            setLocationRelativeTo(null);
+            setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
+
+            JPanel mainPansle=new JPanel(new BorderLayout(10,10));
+            mainPanel.setBackground(new Color(235,240,249));
+            mainPanel.setBorder(BorderFactory.createEmptyBorder(10,10,10,10));
+
+        JPanel topPanel = new JPanel(new FlowLayout(FlowLayout.LEFT));
+        topPanel.setOpaque(false);
+
+        JLabel lblSearch = new JLabel("Search by ID:");
+        txtSearch = new JTextField(15);
+        JButton btnSearch = new JButton("Search");
+        JButton btnShowAll = new JButton("Show All");
+
+        topPanel.add(lblSearch);
+        topPanel.add(txtSearch);
+        topPanel.add(btnSearch);
+        topPanel.add(btnShowAll);
+
+        mainPanel.add(topPanel, BorderLayout.NORTH);
+
+        tableModel = new DefaultTableModel(columnNames, 0) {
+            @Override
+            public boolean isCellEditable(int row, int column) {
+                return false;
+            }
+        };
+        table = new JTable(tableModel);
+        table.setRowHeight(26);
+        table.getTableHeader().setFont(new Font("SansSerif", Font.BOLD, 12));
+        JScrollPane scrollPane = new JScrollPane(table);
+        mainPanel.add(scrollPane, BorderLayout.CENTER);
+        
+        JPanel bottomPanel = new JPanel(new FlowLayout(FlowLayout.CENTER));
+        bottomPanel.setOpaque(false);
+
+        JButton btnUpdate = new JButton("Update Selected");
+        JButton btnBack = new JButton("Back");
+        styleButton(btnUpdate);
+        styleButton(btnBack);
+        bottomPanel.add(btnUpdate);
+        bottomPanel.add(btnBack);
+        mainPanel.add(bottomPanel, BorderLayout.SOUTH);
+
+        add(mainPanel);
+
+        loadAllStaff();
+
+        btnSearch.addActionListener(e -> searchById());
+        btnShowAll.addActionListener(e -> {
+            txtSearch.setText("");
+            loadAllStaff();
+        });
+        btnUpdate.addActionListener(e -> openUpdateForSelectedRow());
+        btnBack.addActionListener(e -> {
+            new MainMenuWindow().setVisible(true);
+            this.dispose();
+        });
+
+        addWindowListener(new java.awt.event.WindowAdapter() {
+            @Override
+            public void windowActivated(java.awt.event.WindowEvent e) {
+                loadAllStaff();
+            }
+        });
+    }
+}
