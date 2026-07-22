@@ -80,6 +80,56 @@ public class StaffTableWindow extends JFrame{
             public void windowActivated(java.awt.event.WindowEvent e) {
                 loadAllStaff();
             }
+        });     
+    }
+
+    //Applies consistent styling to the bottom action buttons
+    private void styleButton(JButton btn){
+        btn.setBackground(new Color(52,116,235));
+        btn.setForeground(Color.WHITE);
+        btn.setFocusPainted(false);
+        btn.setPreferredSize(new Dimension(160,35));
+
+    }
+
+    //Clears the table and reloads every staff member from the repository
+    private void loadAllStaff(){
+        tableModel.setRowCount(0);
+        List<Staff> staffList=repository.getAllStaff();
+        for(Staff staff: staffList){
+            addRow(staff);
+        }
+    }
+
+    //Adds one staff member as a new row in the table
+    private void addRow(Staff staff){
+        tableModel.addRow(new Object[]{
+            staff.getId(),staff.getFirstName(),staff.getLastName(),
+            staff.getBirthDate(),staff.getEmail(),staff.getAddress(),
+            staff.getPhoneNumber(),staff.getSalary(),staff.getEducationLevel()
         });
+
+        }
+    }
+
+//Searches for a staff member by ID and shows only that result in the table
+private void searchById(){
+    String id=txtSearch.getText().trim();
+
+    if(id.isEmpty()){
+        loadAllStaff();
+        return;
+    }
+
+    Staff staff=repository.findById(id);
+    tableModel.setRowCount(0);
+    
+    if(staff!=null){
+        addRow(staff);
+    }else{
+        JOptionPane.showMessageDialog(this,
+        "No employee found with ID: "+id,
+        "Not found",JOptionPane.WARNING_MESSAGE);
+        
     }
 }
