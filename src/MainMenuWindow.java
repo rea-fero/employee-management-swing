@@ -1,5 +1,5 @@
-import javax.swing.*;
 import java.awt.*;
+import javax.swing.*;
 
 public class MainMenuWindow extends JFrame{
 
@@ -36,8 +36,62 @@ public class MainMenuWindow extends JFrame{
         panel.add(btnRemove);
 
         add(panel);
+
+        btnAdd.addActionListener(e -> {
+            StaffFormWindow formWindow = new StaffFormWindow(null);
+            formWindow.setVisible(true);
+        });
+
+        btnView.addActionListener(e -> {
+            new StaffTableWindow().setVisible(true);
+            this.dispose();
+        });
+
+        btnRemove.addActionListener(e -> removeStaffDialog());
     }
 
+    //Asks for a staff ID, confirms, and removes that staff member if found
+    private void removeStaffDialog() {
+        String id = JOptionPane.showInputDialog(this,
+                "Enter the ID of the employee to remove:",
+                "Remove Employee", JOptionPane.QUESTION_MESSAGE);
+
+        if (id == null) {
+            return;
+        }
+
+        id = id.trim();
+        if (id.isEmpty()) {
+            JOptionPane.showMessageDialog(this, "You must enter a valid ID.",
+                    "Error", JOptionPane.ERROR_MESSAGE);
+            return;
+        }
+
+        StaffRepository repository = new StaffRepository();
+        Staff staff = repository.findById(id);
+
+        if (staff == null) {
+            JOptionPane.showMessageDialog(this, "No employee found with ID: " + id,
+                    "Not Found", JOptionPane.WARNING_MESSAGE);
+            return;
+        }
+
+        int confirm = JOptionPane.showConfirmDialog(this,
+                "Are you sure you want to remove:\n" +
+                        staff.getFirstName() + " " + staff.getLastName() + " (ID: " + staff.getId() + ")?",
+                "Confirm Removal", JOptionPane.YES_NO_OPTION, JOptionPane.WARNING_MESSAGE);
+
+        if (confirm == JOptionPane.YES_OPTION) {
+            boolean success = repository.removeStaff(id);
+            if (success) {
+                JOptionPane.showMessageDialog(this, "Employee removed successfully!",
+                        "Success", JOptionPane.INFORMATION_MESSAGE);
+            } else {
+                JOptionPane.showMessageDialog(this, "Removal failed. Please try again.",
+                        "Error", JOptionPane.ERROR_MESSAGE);
+            }
+        }
+    }
     //Applies consistent font and color styling to a menu button
     private void styleButton(JButton btn) {
         btn.setFont(new Font("SansSerif", Font.PLAIN, 15));
