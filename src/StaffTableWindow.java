@@ -1,10 +1,11 @@
-import javax.swing.*;
-import javax.swing.table.DefaultTableModel;
 import java.awt.*;
 import java.util.List;
+import javax.swing.*;
+import javax.swing.table.DefaultTableModel;
 
 public class StaffTableWindow extends JFrame{
     private JTable table;
+    private JTextField txtSearch;
     private DefaultTableModel tableModel;
     private final StaffRepository repository=new StaffRepository();
     private final String[] columnNames={
@@ -18,7 +19,7 @@ public class StaffTableWindow extends JFrame{
             setLocationRelativeTo(null);
             setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
 
-            JPanel mainPansle=new JPanel(new BorderLayout(10,10));
+            JPanel mainPanel=new JPanel(new BorderLayout(10,10));
             mainPanel.setBackground(new Color(235,240,249));
             mainPanel.setBorder(BorderFactory.createEmptyBorder(10,10,10,10));
 
