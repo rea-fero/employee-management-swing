@@ -194,6 +194,27 @@ public class StaffFormWindow extends JFrame {
                     "Missing Fields", JOptionPane.ERROR_MESSAGE);
             return;
         }
+ 
+    if (!email.isEmpty()){
+       if (!isValidEmail(email)){
+        JOptionPane.showMessageDialog(this,
+                "Please enter a valid email address (e.g. name@example.com).",
+                "Invalid Email", JOptionPane.ERROR_MESSAGE);
+        txtEmail.requestFocus();
+        return;
+    }
+}
+
+if (!phone.isEmpty()){
+    if (!isValidPhone(phone)){
+        JOptionPane.showMessageDialog(this,
+                "Please enter a valid phone number (8 to 15 digits, e.g. 0691234567 or +355691234567).",
+                "Invalid Phone Number", JOptionPane.ERROR_MESSAGE);
+        txtPhone.requestFocus();
+        return;
+    }
+}
+        
 
         double salary;
         if (salaryText.isEmpty()) {
@@ -249,4 +270,16 @@ public class StaffFormWindow extends JFrame {
         spinnerBirthDate.setValue(new Date());
         txtId.requestFocus();
     }
+
+    //Checks whether the given text looks like a valid email address
+    private boolean isValidEmail(String email) {
+    return email.matches("^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,}$");
 }
+
+    //Checks whether the given text is a valid phone number (8 to 15 digits, optional leading +, spaces allowed)
+    private boolean isValidPhone(String phone) {
+    String cleaned = phone.replace(" ", "");
+    return cleaned.matches("^\\+?[0-9]{8,15}$");
+  }
+}
+
