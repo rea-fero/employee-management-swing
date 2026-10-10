@@ -18,6 +18,8 @@ public class StaffTableWindow extends JFrame{
             setSize(1000,550);
             setLocationRelativeTo(null);
             setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
+            AppIcon.apply(this);
+           
 
             JPanel mainPanel=new JPanel(new BorderLayout(10,10));
             mainPanel.setBackground(new Color(235,240,249));

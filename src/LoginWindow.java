@@ -1,5 +1,5 @@
-import javax.swing.*;
 import java.awt.*;
+import javax.swing.*;
 
 public class LoginWindow extends JFrame{
     private static final String ADMIN_USERNAME="admin";
@@ -15,6 +15,7 @@ public class LoginWindow extends JFrame{
         setLocationRelativeTo(null);
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         setResizable(false);
+        AppIcon.apply(this);
         
         JPanel panel=new JPanel();
         panel.setLayout(null);

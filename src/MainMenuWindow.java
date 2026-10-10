@@ -10,6 +10,8 @@ public class MainMenuWindow extends JFrame{
         setLocationRelativeTo(null);
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         setResizable(false);
+        AppIcon.apply(this);
+       
 
         JPanel panel = new JPanel();
         panel.setLayout(null);
