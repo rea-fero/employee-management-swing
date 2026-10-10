@@ -32,6 +32,8 @@ public class StaffTableWindow extends JFrame{
         txtSearch = new JTextField(15);
         JButton btnSearch = new JButton("Search");
         JButton btnShowAll = new JButton("Show All");
+        AppIcon.setButtonIcon(btnSearch, "resources/images/search.png", 18);
+        AppIcon.setButtonIcon(btnShowAll, "resources/images/refresh.png", 18);
 
         topPanel.add(lblSearch);
         topPanel.add(txtSearch);
@@ -57,6 +59,9 @@ public class StaffTableWindow extends JFrame{
 
         JButton btnUpdate = new JButton("Update Selected");
         JButton btnBack = new JButton("Back");
+        AppIcon.setButtonIcon(btnUpdate, "resources/images/edit.png", 20);
+        AppIcon.setButtonIcon(btnBack, "resources/images/back.png", 20);
+
         styleButton(btnUpdate);
         styleButton(btnBack);
         bottomPanel.add(btnUpdate);

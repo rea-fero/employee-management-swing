@@ -142,6 +142,7 @@ public class StaffFormWindow extends JFrame {
         btnSave.setBackground(new Color(52, 116, 235));
         btnSave.setForeground(Color.WHITE);
         btnSave.setFocusPainted(false);
+        AppIcon.setButtonIcon(btnSave, "resources/images/save.png", 20);
         panel.add(btnSave);
 
         add(panel);
