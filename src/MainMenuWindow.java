@@ -1,5 +1,6 @@
 import java.awt.*;
 import javax.swing.*;
+import java.io.File;
 
 public class MainMenuWindow extends JFrame{
 
@@ -25,16 +26,19 @@ public class MainMenuWindow extends JFrame{
         JButton btnAdd = new JButton("Add Employee");
         btnAdd.setBounds(100, 90, 250, 45);
         styleButton(btnAdd);
+        addIcon(btnAdd, "resources/images/add_user.png");
         panel.add(btnAdd);
 
         JButton btnView = new JButton("View Employee");
         btnView.setBounds(100, 150, 250, 45);
         styleButton(btnView);
+        addIcon(btnView, "resources/images/list_view.png");
         panel.add(btnView);
 
-         JButton btnRemove = new JButton("Remove Employee");
+        JButton btnRemove = new JButton("Remove Employee");
         btnRemove.setBounds(100, 210, 250, 45);
         styleButton(btnRemove);
+        addIcon(btnRemove, "resources/images/remove_user.png");
         panel.add(btnRemove);
 
         add(panel);
@@ -51,6 +55,16 @@ public class MainMenuWindow extends JFrame{
 
         btnRemove.addActionListener(e -> removeStaffDialog());
     }
+
+    //Adds a scaled icon to the given button if the image file exists
+    private void addIcon(JButton btn, String path) {
+    File file = new File(path);
+    if (file.exists()) {
+        Image image = new ImageIcon(path).getImage().getScaledInstance(24, 24, Image.SCALE_SMOOTH);
+        btn.setIcon(new ImageIcon(image));
+        btn.setIconTextGap(12);
+    }
+}
 
     //Asks for a staff ID, confirms, and removes that staff member if found
     private void removeStaffDialog() {
