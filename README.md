@@ -39,6 +39,7 @@ Requires **JDK 17+**. Run from the project root folder.
 **Windows:**
 
 ```cmd
+cd employee-management-swing
 javac -cp lib\flatlaf-3.5.4.jar -d bin src\*.java
 java -cp "bin;lib\flatlaf-3.5.4.jar" AppLauncher
 ```
