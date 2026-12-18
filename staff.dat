@@ -1,3 +1,4 @@
-0721;Enea;Miti;17/08/2000;mitienea@gmail.com;Rruga "Myslym Shyri";0695672109;1200.0;Master
-0511;Emilia;Hoxha;29/07/2002;emiliahoxha@gmail.com;Bulevardi Zogu I;0698759203;950.0;Bachelor
-0912;Klajdi;Sinani;15/05/2000;klajdisinani@gmail.com;Rruga "Ish-stacioni trenit";0698032105;1050.0;Master
+EMP001;Enea;Miti;17/08/2001;enea.miti@example.com;Myslym Shyri;0695672109;1200.0;Master
+EMP002;Klajdi;Sinani;15/05/2000;klajdi.sinani@example.com;Don Bosko;0698032105;1100.0;Master
+EMP003;Ariana;Tala;21/03/1998;ariana.tala@example.com;Astir;0697854321;1500.0;PhD
+EMP004;Irina;Mata;07/09/2002;irina.mata@example.com;Ali Demi;0693689204;850.0;Bachelor
